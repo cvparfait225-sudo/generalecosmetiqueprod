@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générale Cosmétique Production | Excellence Cosmétique Industrielle</title>
+    <meta name="description" content="GCP - Production cosmétique premium et private label. Laboratoire industriel à Abidjan. Excellence internationale.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gcp-cream': '#FAF9F6',
+                        'gcp-warm': '#F5F0EB',
+                        'gcp-charcoal': '#1A1A1A',
+                        'gcp-soft': '#2C2C2C',
+                        'gcp-gold': '#C9A96E',
+                        'gcp-gold-light': '#D4B87A',
+                        'gcp-stone': '#8C8C8C',
+                        'gcp-border': '#E8E4DF'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --cream: #FAF9F6;
+            --charcoal: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        /* Typography */
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Gold Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #C9A96E 0%, #D4B87A 50%, #C9A96E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Magnetic Button */
+        .magnetic-btn {
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Premium Button */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+            color: white;
+            padding: 16px 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid var(--charcoal);
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-premium:hover {
+            background: transparent;
+            color: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        .btn-gold {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Hero Video */
+        .hero-video-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, rgba(26,26,26,0.6) 50%, rgba(26,26,26,0.8) 100%);
+            z-index: 2;
+        }
+
+        /* Navigation */
+        .nav-premium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: 24px 0;
+        }
+
+        .nav-premium.scrolled {
+            background: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 0;
+            box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-premium.scrolled .nav-link {
+            color: var(--charcoal);
+        }
+
+        .nav-premium.scrolled .nav-logo {
+            color: var(--charcoal);
+        }
+
+        .nav-link {
+            position: relative;
+            color: white;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Product Card */
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .product-card .product-image {
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-card .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.6));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--charcoal);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: white;
+            font-size: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto;
+        }
+
+        /* Form Styling */
+        .form-premium input,
+        .form-premium textarea,
+        .form-premium select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid var(--gcp-border);
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-premium input:focus,
+        .form-premium textarea:focus,
+        .form-premium select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+        }
+
+        .form-premium label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gcp-stone);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Testimonial Card */
+        .testimonial-card {
+            background: white;
+            padding: 48px;
+            position: relative;
+            border: 1px solid var(--gcp-border);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: var(--gold);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            line-height: 1;
+        }
+
+        /* Process Step */
+        .process-step {
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: -40px;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        .process-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: var(--gold);
+            background: var(--cream);
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .bento-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            background: white;
+            border: 1px solid var(--gcp-border);
+            transition: all 0.5s ease;
+        }
+
+        .bento-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .bento-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item.wide {
+            grid-column: span 2;
+        }
+
+        /* Footer */
+        .footer-premium {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-link:hover {
+            color: var(--gold);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--cream);
+            z-index: 999;
+            transition: right 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: 100px 40px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        /* Parallax */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Glow Effect */
+        .glow-gold {
+            box-shadow: 0 0 40px rgba(201, 169, 110, 0.15);
+        }
+
+        /* Loading State */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Smooth Image Loading */
+        .img-load {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .img-load.loaded {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .bento-item.large,
+            .bento-item.wide {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .hero-video-container {
+                height: 100svh;
+            }
+        }
+
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 450px;
+            max-width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+            transition: right 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow-y: auto;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Quantity Selector */
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--gcp-border);
+        }
+
+        .qty-selector button {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .qty-selector button:hover {
+            background: var(--gcp-warm);
+        }
+
+        .qty-selector span {
+            width: 40px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--charcoal);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Luxury Line */
+        .luxury-line {
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            margin: 24px 0;
+        }
+
+        /* Hover Image Zoom Container */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+
+        .img-zoom-container img {
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .img-zoom-container:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Category Filter */
+        .filter-btn {
+            padding: 10px 24px;
+            border: 1px solid var(--gcp-border);
+            background: transparent;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--gcp-stone);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--charcoal);
+            color: white;
+            border-color: var(--charcoal);
+        }
+
+        /* Tab System */
+        .tab-btn {
+            padding: 16px 32px;
+            border: none;
+            background: none;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--gcp-stone);
+        }
+
+        .tab-btn.active {
+            color: var(--charcoal);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Certification Badge */
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid var(--gcp-border);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gcp-stone);
+            transition: all 0.3s ease;
+        }
+
+        .cert-badge:hover {
+            border-color: var(--gold);
+            color: var(--charcoal);
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid var(--gcp-border);
+        }
+
+        .faq-question {
+            padding: 24px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1), padding 0.5s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+
+        .faq-icon {
+            transition: transform 0.4s ease;
+        }
+
+        .faq-icon.open {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-premium" id="navbar">
+        <div class="w-full px-6 lg:px-16 flex items-center justify-between">
+            <a href="#" onclick="router.navigate('home')" class="nav-logo font-display text-2xl tracking-wide text-white transition-colors duration-300">
+                GCP
+            </a>
+
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#" onclick="router.navigate('home')" class="nav-link">Accueil</a>
+                <a href="#" onclick="router.navigate('about')" class="nav-link">À Propos</a>
+                <a href="#" onclick="router.navigate('shop')" class="nav-link">Boutique</a>
+                <a href="#" onclick="router.navigate('private-label')" class="nav-link">Private Label</a>
+                <a href="#" onclick="router.navigate('contact')" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="cart.toggle()" class="relative text-white nav-link" style="color: inherit;">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="lg:hidden text-white text-xl" onclick="toggleMobileMenu()" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="flex flex-col gap-8">
+            <a href="#" onclick="router.navigate('home'); toggleMobileMenu();" class="font-display text-3xl">Accueil</a>
+            <a href="#" onclick="router.navigate('about'); toggleMobileMenu();" class="font-display text-3xl">À Propos</a>
+            <a href="#" onclick="router.navigate('shop'); toggleMobileMenu();" class="font-display text-3xl">Boutique</a>
+            <a href="#" onclick="router.navigate('private-label'); toggleMobileMenu();" class="font-display text-3xl">Private Label</a>
+            <a href="#" onclick="router.navigate('contact'); toggleMobileMenu();" class="font-display text-3xl">Contact</a>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="cart.toggle()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="p-8">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="font-display text-2xl">Votre Panier</h3>
+                <button onclick="cart.toggle()" class="text-2xl hover:text-gcp-gold transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="space-y-6">
+                <!-- Cart items injected here -->
+            </div>
+            <div id="cartEmpty" class="text-center py-12 text-gcp-stone">
+                <i class="fas fa-shopping-bag text-4xl mb-4 opacity-30"></i>
+                <p>Votre panier est vide</p>
+            </div>
+            <div id="cartFooter" class="hidden mt-8 pt-8 border-t border-gcp-border">
+                <div class="flex justify-between mb-2 text-sm">
+                    <span class="text-gcp-stone">Sous-total</span>
+                    <span id="cartSubtotal">0 FCFA</span>
+                </div>
+                <div class="flex justify-between mb-6 text-lg font-medium">
+                    <span>Total</span>
+                    <span id="cartTotal">0 FCFA</span>
+                </div>
+                <button onclick="router.navigate('cart')" class="btn-premium w-full text-center">
+                    Commander
+                </button>
+                <button onclick="cart.toggle()" class="w-full text-center mt-4 text-sm text-gcp-stone hover:text-gcp-charcoal transition-colors">
+                    Continuer les achats
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+        <!-- Hero Section -->
+        <section class="hero-video-container">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&q=80">
+                <source src="video/logo.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="absolute inset-0 z-10 flex items-center justify-center">
+                <div class="text-center text-white px-6 max-w-5xl">
+                    <p class="text-xs tracking-[4px] uppercase mb-6 opacity-70 reveal">Abidjan · Côte d'Ivoire</p>
+                    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl leading-tight mb-8 reveal" style="transition-delay: 0.1s">
+                        L'excellence cosmétique<br>au service de votre marque
+                    </h1>
+                    <div class="luxury-line mx-auto reveal" style="transition-delay: 0.2s; background: white; opacity: 0.5;"></div>
+                    <p class="text-lg md:text-xl opacity-80 max-w-2xl mx-auto mb-12 font-light reveal" style="transition-delay: 0.3s">
+                        Production industrielle premium · Formulation sur mesure · Private Label international
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center reveal" style="transition-delay: 0.4s">
+                        <button onclick="router.navigate('private-label')" class="btn-premium bg-white text-gcp-charcoal border-white hover:bg-transparent hover:text-white">
+                            Production B2B
+                        </button>
+                        <button onclick="router.navigate('shop')" class="btn-premium">
+                            Découvrir nos produits
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white opacity-50 animate-bounce">
+                <i class="fas fa-chevron-down text-xl"></i>
+            </div>
+        </section>
+
+        <!-- Brand Introduction -->
+        <section class="py-24 lg:py-32 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal-left">
+                        <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Depuis 2015</p>
+                        <h2 class="font-display text-4xl lg:text-5xl leading-tight mb-6">
+                            L'art de la formulation cosmétique à l'échelle industrielle
+                        </h2>
+                        <div class="luxury-line"></div>
+                        <p class="text-gcp-stone leading-relaxed mb-6">
+                            Générale Cosmétique Production allie expertise scientifique, savoir-faire africain et standards internationaux 
+                            pour créer des produits d'exception. Notre laboratoire à Abidjan développe des formulations premium 
+                            pour les marques les plus exigeantes du continent et au-delà.
+                        </p>
+                        <p class="text-gcp-stone leading-relaxed mb-8">
+                            De la recherche à la production en série, nous maîtrisons chaque étape avec une rigueur 
+                            pharmaceutique et une sensibilité beauty qui fait la différence sur les étagères du monde entier.  M. César Gamboué de Lompuy
+                        </p>
+                        <button onclick="router.navigate('about')" class="btn-premium">
+                            Notre Histoire
+                        </button>
+                    </div>
+                    <div class="reveal-scale">
+                        <div class="relative">
+                            <img src="image/img1.PNG" 
+                                 alt="Laboratoire cosmétique premium" 
+                                 class="w-full h-[600px] object-cover img-load"
+                                 onload="this.classList.add('loaded')">
+                            <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-gcp-gold/10 -z-10"></div>
+                            <div class="absolute -top-8 -right-8 w-32 h-32 border border-gcp-gold/30 -z-10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise Bento Grid -->
+        <section class="py-24 px-6 lg:px-16 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Nos Expertises</p>
+                    <h2 class="font-display text-4xl lg:text-5xl">Maîtrise industrielle & créativité formulatoire</h2>
+                </div>
+
+                <div class="bento-grid reveal">
+                    <div class="bento-item large img-zoom-container">
+                        <img src="image/img8.JPG" 
+                             alt="Formulation cosmétique" class="w-full h-full object-cover min-h-[300px]">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/70 to-transparent">
+                            <h3 class="font-display text-xl text-white mb-2">Formulation Sur Mesure</h3>
+                            <p class="text-white/70 text-sm">Développement exclusif selon vos spécifications</p>
+                        </div>
+                    </div>
+
+                    <div class="bento-item img-zoom-container">
+                        <img src="image/img9.JPEG" 
+                             alt="Production industrielle" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display text-lg mb-2">Production Industrielle</h3>
+                            <p class="text-gcp-stone text-sm">Lignes automatisées, capacité 50 000+ unités/jour</p>
+                        </div>
+                    </div>
+
+                    <div class="bento-item img-zoom-container">
+                        <img src="image/img10.JPG" 
+                             alt="Contrôle qualité" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display text-lg mb-2">Contrôle Qualité</h3>
+                            <p class="text-gcp-stone text-sm">Laboratoire analytique, stabilité, microbiologie</p>
+                        </div>
+                    </div>
+
+                    <div class="bento-item wide img-zoom-container">
+                        <img src="image/img11.JPG" 
+                             alt="Packaging premium" class="w-full h-48 object-cover">
+                        <div class="p-6 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-display text-lg mb-2">Packaging Premium</h3>
+                                <p class="text-gcp-stone text-sm">Sourcing flacons luxe, design sur mesure</p>
+                            </div>
+                            <i class="fas fa-arrow-right text-gcp-gold"></i>
+                        </div>
+                    </div>
+
+                    <div class="bento-item img-zoom-container">
+                        <img src="image/img13.JPG" 
+                             alt="Private label" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display text-lg mb-2">Private Label</h3>
+                            <p class="text-gcp-stone text-sm">Votre marque, notre expertise</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Production Process -->
+        <section class="py-24 lg:py-32 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Processus</p>
+                    <h2 class="font-display text-4xl lg:text-5xl">De l'idée au produit fini</h2>
+                </div>
+
+                <div class="space-y-12">
+                    <div class="process-step reveal">
+                        <div class="process-number">01</div>
+                        <h3 class="font-display text-2xl mb-3">Consultation & Briefing</h3>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Analyse de vos besoins, définition du positionnement, étude de marché ciblée. 
+                            Nos équipes commerciales et R&D vous accompagnent dans la formalisation de votre vision produit.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">02</div>
+                        <h3 class="font-display text-2xl mb-3">Développement Formulatoire</h3>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Création de la formule en laboratoire, sélection des actifs, tests de compatibilité. 
+                            3 à 5 itérations jusqu'à validation du prototype par vos soins.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">03</div>
+                        <h3 class="font-display text-2xl mb-3">Stabilité & Tests</h3>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Tests de stabilitité accélérée (3-6 mois), challenge tests microbiologiques, 
+                            tests d'usage consommateur. Validation réglementaire complète.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">04</div>
+                        <h3 class="font-display text-2xl mb-3">Production & Conditionnement</h3>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Fabrication en lots selon BPF (Bonnes Pratiques de Fabrication), 
+                            conditionnement automatisé, contrôle qualité en ligne, traçabilité totale.
+                        </p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <div class="process-number">05</div>
+                        <h3 class="font-display text-2xl mb-3">Livraison & Suivi</h3>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Logistique premium, stockage conditionné, livraison nationale et internationale. 
+                            Support technique post-lancement pour optimisation continue.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parallax Quote Section -->
+        <section class="parallax-bg py-32 relative" style="background-image: url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&q=80');">
+            <div class="absolute inset-0 bg-gcp-charcoal/70"></div>
+            <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white reveal">
+                <i class="fas fa-quote-left text-4xl text-gcp-gold mb-8 opacity-50"></i>
+                <blockquote class="font-display text-3xl lg:text-5xl leading-tight mb-8">
+                    "La beauté africaine mérite des standards internationaux. 
+                    Nous les créons, un produit à la fois."
+                </blockquote>
+                <div class="luxury-line mx-auto" style="background: white; opacity: 0.3;"></div>
+                <p class="mt-6 text-sm tracking-[3px] uppercase opacity-70">Dr. Amélie Koffi — Directrice R&D</p>
+            </div>
+        </section>
+
+        <!-- Products Preview -->
+        <section class="py-24 px-6 lg:px-16 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 reveal">
+                    <div>
+                        <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Nos Gammes</p>
+                        <h2 class="font-display text-4xl lg:text-5xl">Produits d'exception</h2>
+                    </div>
+                    <button onclick="router.navigate('shop')" class="btn-premium mt-6 lg:mt-0">
+                        Voir Tout le Catalogue
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="homeProducts">
+                    <!-- Products injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Témoignages</p>
+                    <h2 class="font-display text-4xl lg:text-5xl">Ils nous font confiance</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="testimonial-card reveal">
+                        <p class="text-gcp-stone leading-relaxed mb-6 relative z-10">
+                            "GCP a transformé notre vision en une gamme premium vendue dans 12 pays. 
+                            La qualité de formulation et le respect des délais sont exceptionnels."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" 
+                                 alt="Client" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <p class="font-medium text-sm">Sarah Mensah</p>
+                                <p class="text-gcp-stone text-xs">CEO, Nubian Beauty</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card reveal" style="transition-delay: 0.1s">
+                        <p class="text-gcp-stone leading-relaxed mb-6 relative z-10">
+                            "Leur expertise du private label nous a permis de lancer notre marque en 4 mois 
+                            avec des produits au niveau des grandes maisons parisiennes."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" 
+                                 alt="Client" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <p class="font-medium text-sm">Jean-Baptiste A.</p>
+                                <p class="text-gcp-stone text-xs">Fondateur, Lumière d'Afrique</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card reveal" style="transition-delay: 0.2s">
+                        <p class="text-gcp-stone leading-relaxed mb-6 relative z-10">
+                            "Un partenaire industriel fiable avec une vraie sensibilité beauty. 
+                            Nos clients remarquent la différence dès la première application."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" 
+                                 alt="Client" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <p class="font-medium text-sm">Fatou Diallo</p>
+                                <p class="text-gcp-stone text-xs">Directrice, Kin Cosmetics</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="py-16 px-6 lg:px-16 bg-white border-y border-gcp-border">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-wrap justify-center gap-4 reveal">
+                    <div class="cert-badge">
+                        <i class="fas fa-certificate text-gcp-gold"></i>
+                        ISO 22716 (BPF)
+                    </div>
+                    <div class="cert-badge">
+                        <i class="fas fa-leaf text-gcp-gold"></i>
+                        Cosmos Organic
+                    </div>
+                    <div class="cert-badge">
+                        <i class="fas fa-paw text-gcp-gold"></i>
+                        Cruelty Free
+                    </div>
+                    <div class="cert-badge">
+                        <i class="fas fa-recycle text-gcp-gold"></i>
+                        Eco-Packaging
+                    </div>
+                    <div class="cert-badge">
+                        <i class="fas fa-check-circle text-gcp-gold"></i>
+                        GMP Certified
+                    </div>
+                    <div class="cert-badge">
+                        <i class="fas fa-globe text-gcp-gold"></i>
+                        Export UE
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-24 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">FAQ</p>
+                    <h2 class="font-display text-4xl">Questions fréquentes</h2>
+                </div>
+
+                <div class="space-y-0 reveal">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span class="font-display text-lg">Quels sont vos MOQ (Minimum Order Quantity) ?</span>
+                            <i class="fas fa-plus faq-icon text-gcp-gold"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-gcp-stone leading-relaxed">
+                                Nos MOQ démarrent à 1 000 unités par référence pour les gammes standard, 
+                                et 3 000 unités pour les formulations sur mesure. Pour les projets premium ou 
+                                les lancements test, nous proposons des solutions flexibles à discuter ensemble.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span class="font-display text-lg">Quel est le délai de développement d'une formule ?</span>
+                            <i class="fas fa-plus faq-icon text-gcp-gold"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-gcp-stone leading-relaxed">
+                                Le développement formulatoire prend généralement 6 à 10 semaines. 
+                                Les tests de stabilité accélérée s'étalent sur 3 à 6 mois supplémentaires. 
+                                Pour les projets urgents, nous proposons des formules éprouvées de notre bibliothèque 
+                                R&D, réduisant le time-to-market à 8-12 semaines.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span class="font-display text-lg">Proposez-vous le packaging clé en main ?</span>
+                            <i class="fas fa-plus faq-icon text-gcp-gold"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-gcp-stone leading-relaxed">
+                                Oui, nous gérons l'intégralité de la chaîne : sourcing de flacons premium 
+                                (verre, airless, aluminium), design graphique, impression, étiquetage et 
+                                conditionnement final. Notre équipe design peut créer votre identité visuelle 
+                                from scratch ou adapter vos assets existants.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <span class="font-display text-lg">Livrez-vous en dehors de la Côte d'Ivoire ?</span>
+                            <i class="fas fa-plus faq-icon text-gcp-gold"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p class="text-gcp-stone leading-relaxed">
+                                Absolument. Nous exportons vers l'UEMOA, la CEMAC, l'Europe et les États-Unis. 
+                                Notre conformité aux normes internationales (ISO, GMP, réglementation UE) 
+                                nous permet de livrer dans plus de 20 pays avec une logistique optimisée.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-32 px-6 lg:px-16 bg-gcp-charcoal text-white">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-6">Commencez Votre Projet</p>
+                <h2 class="font-display text-4xl lg:text-6xl leading-tight mb-8">
+                    Prêt à créer des produits qui marquent les esprits ?
+                </h2>
+                <p class="text-white/60 text-lg mb-12 max-w-2xl mx-auto">
+                    Discutons de votre vision. Notre équipe commerciale vous répond sous 24h 
+                    avec une proposition sur mesure.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="router.navigate('contact')" class="btn-premium bg-white text-gcp-charcoal border-white hover:bg-transparent hover:text-white">
+                        Demander un Devis
+                    </button>
+                    <a href="https://wa.me/225747457585" target="_blank" class="btn-premium border-white/30 text-white hover:bg-white hover:text-gcp-charcoal inline-flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp Direct
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <div class="page" id="page-about">
+        <div class="pt-32 pb-16 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Notre Identité</p>
+                    <h1 class="font-display text-5xl lg:text-7xl">À Propos</h1>
+                </div>
+            </div>
+        </div>
+
+        <section class="py-24 px-6 lg:px-16 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                    <div class="reveal-left">
+                        <h2 class="font-display text-4xl mb-6">Une histoire de passion et d'excellence</h2>
+                        <div class="luxury-line"></div>
+                        <p class="text-gcp-stone leading-relaxed mb-6">
+                            Fondée en 2015 à Abidjan par une équipe de chimistes et d'entrepreneurs passionnés, 
+                            Générale Cosmétique Production est née d'une conviction : l'Afrique possède 
+                            les ressources, le talent et le marché pour produire des cosmétiques de classe mondiale.
+                        </p>
+                        <p class="text-gcp-stone leading-relaxed mb-6">
+                            Après des années d'importation de produits étrangers, nous avons décidé d'inverser 
+                            la tendance. Aujourd'hui, notre laboratoire de 2 500 m² emploie 120 personnes 
+                            et produit plus d'un million d'unités par an pour des marques locales et internationales.
+                        </p>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Notre mission est simple : démontrer que "Made in Africa" rime avec excellence, 
+                            innovation et durabilité.   César Gamboué de Lompuy
+                        </p>
+                    </div>
+                    <div class="reveal-scale">
+                        <img src="image/logo2.JPEG" 
+                             alt="Usine GCP" class="w-full h-[500px] object-cover img-load" onload="this.classList.add('loaded')">
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 py-16 border-y border-gcp-border reveal">
+                    <div class="text-center">
+                        <p class="font-display text-4xl text-gcp-gold mb-2">120+</p>
+                        <p class="text-sm text-gcp-stone uppercase tracking-wider">Employés</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-4xl text-gcp-gold mb-2">2,500m²</p>
+                        <p class="text-sm text-gcp-stone uppercase tracking-wider">Laboratoire & Usine</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-4xl text-gcp-gold mb-2">1M+</p>
+                        <p class="text-sm text-gcp-stone uppercase tracking-wider">Unités/An</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-4xl text-gcp-gold mb-2">20+</p>
+                        <p class="text-sm text-gcp-stone uppercase tracking-wider">Pays Export</p>
+                    </div>
+                </div>
+
+                <!-- Mission & Vision -->
+                <div class="grid lg:grid-cols-2 gap-16 mt-24">
+                    <div class="reveal">
+                        <h3 class="font-display text-3xl mb-6">Notre Mission</h3>
+                        <div class="luxury-line"></div>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Élever les standards de la cosmétique africaine en combinant science de pointe, 
+                            ingrédients locaux d'exception et production industrielle rigoureuse. 
+                            Nous créons des produits qui rivalisent avec les grandes maisons internationales 
+                            tout en préservant l'authenticité et la richesse du terroir africain.
+                        </p>
+                    </div>
+                    <div class="reveal">
+                        <h3 class="font-display text-3xl mb-6">Notre Vision</h3>
+                        <div class="luxury-line"></div>
+                        <p class="text-gcp-stone leading-relaxed">
+                            Devenir le leader incontesté de la production cosmétique premium en Afrique 
+                            et un partenaire privilégié des marques beauty internationales. 
+                            Nous visons une croissance responsable, ancrée dans l'innovation durable 
+                            et l'autonomisation des filières locales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="py-24 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">L'Équipe</p>
+                    <h2 class="font-display text-4xl">Les visages de l'excellence</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center reveal">
+                        <img src="image/img2.JPG" 
+                             alt="Team member" class="w-full h-80 object-cover mb-6 img-load" onload="this.classList.add('loaded')">
+                        <h4 class="font-display text-xl">Dr. Amélie Koffi</h4>
+                        <p class="text-gcp-gold text-sm uppercase tracking-wider mt-1">Directrice R&D</p>
+                        <p class="text-gcp-stone text-sm mt-3">PhD Chimie Paris-Saclay, 15 ans d'expérience L'Oréal</p>
+                    </div>
+                    <div class="text-center reveal" style="transition-delay: 0.1s">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" 
+                             alt="Team member" class="w-full h-80 object-cover mb-6 img-load" onload="this.classList.add('loaded')">
+                        <h4 class="font-display text-xl">Marc-Eric B.</h4>
+                        <p class="text-gcp-gold text-sm uppercase tracking-wider mt-1">CEO & Fondateur</p>
+                        <p class="text-gcp-stone text-sm mt-3">MBA HEC Paris, ex-Directeur Commercial Africa Unilever</p>
+                    </div>
+                    <div class="text-center reveal" style="transition-delay: 0.2s">
+                        <img src="image/img5.JPG" 
+                             alt="Team member" class="w-full h-80 object-cover mb-6 img-load" onload="this.classList.add('loaded')">
+                        <h4 class="font-display text-xl">Aïcha Touré</h4>
+                        <p class="text-gcp-gold text-sm uppercase tracking-wider mt-1">Directrice Qualité</p>
+                        <p class="text-gcp-stone text-sm mt-3">Ingénieur Agro, spécialiste BPF et normes ISO</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SHOP PAGE ==================== -->
+    <div class="page" id="page-shop">
+        <div class="pt-32 pb-16 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Boutique</p>
+                    <h1 class="font-display text-5xl lg:text-7xl">Nos Produits</h1>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                    <button class="filter-btn active" onclick="filterProducts('all', this)">Tous</button>
+                    <button class="filter-btn" onclick="filterProducts('skincare', this)">Soins Visage</button>
+                    <button class="filter-btn" onclick="filterProducts('body', this)">Soins Corps</button>
+                    <button class="filter-btn" onclick="filterProducts('hair', this)">Cheveux</button>
+                    <button class="filter-btn" onclick="filterProducts('sets', this)">Coffrets</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="py-12 px-6 lg:px-16 bg-white min-h-screen">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="shopProducts">
+                    <!-- Products injected by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CART PAGE ==================== -->
+    <div class="page" id="page-cart">
+        <div class="pt-32 pb-16 px-6 lg:px-16 bg-gcp-cream min-h-screen">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Panier</p>
+                    <h1 class="font-display text-5xl lg:text-7xl">Votre Commande</h1>
+                </div>
+
+                <div id="cartPageContent" class="reveal">
+                    <div id="cartPageEmpty" class="text-center py-16">
+                        <i class="fas fa-shopping-bag text-6xl text-gcp-border mb-6"></i>
+                        <p class="text-gcp-stone text-lg mb-6">Votre panier est vide</p>
+                        <button onclick="router.navigate('shop')" class="btn-premium">
+                            Continuer les Achats
+                        </button>
+                    </div>
+
+                    <div id="cartPageItems" class="hidden">
+                        <div class="bg-white border border-gcp-border">
+                            <div id="cartPageList" class="divide-y divide-gcp-border">
+                                <!-- Items -->
+                            </div>
+                            <div class="p-8 bg-gcp-cream">
+                                <div class="flex justify-between mb-2 text-sm">
+                                    <span class="text-gcp-stone">Sous-total</span>
+                                    <span id="pageSubtotal">0 FCFA</span>
+                                </div>
+                                <div class="flex justify-between mb-2 text-sm">
+                                    <span class="text-gcp-stone">Livraison</span>
+                                    <span>Calculée à l'étape suivante</span>
+                                </div>
+                                <div class="flex justify-between mb-6 text-xl font-display">
+                                    <span>Total</span>
+                                    <span id="pageTotal">0 FCFA</span>
+                                </div>
+                                <button onclick="showCheckout()" class="btn-premium w-full">
+                                    Procéder au Paiement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div id="checkoutForm" class="hidden mt-12 reveal">
+                    <h2 class="font-display text-3xl mb-8">Informations de Livraison</h2>
+                    <form class="form-premium space-y-6" onsubmit="handleCheckout(event)">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label>Prénom</label>
+                                <input type="text" required placeholder="Votre prénom">
+                            </div>
+                            <div>
+                                <label>Nom</label>
+                                <input type="text" required placeholder="Votre nom">
+                            </div>
+                        </div>
+                        <div>
+                            <label>Email</label>
+                            <input type="email" required placeholder="votre@email.com">
+                        </div>
+                        <div>
+                            <label>Téléphone</label>
+                            <input type="tel" required placeholder="+225 XX XX XX XX">
+                        </div>
+                        <div>
+                            <label>Adresse</label>
+                            <textarea rows="3" required placeholder="Votre adresse complète"></textarea>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label>Ville</label>
+                                <input type="text" required placeholder="Abidjan">
+                            </div>
+                            <div>
+                                <label>Pays</label>
+                                <select required>
+                                    <option value="">Sélectionner</option>
+                                    <option value="CI">Côte d'Ivoire</option>
+                                    <option value="SN">Sénégal</option>
+                                    <option value="CM">Cameroun</option>
+                                    <option value="GH">Ghana</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label>Notes (optionnel)</label>
+                            <textarea rows="2" placeholder="Instructions spéciales..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-premium w-full">
+                            Confirmer la Commande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRIVATE LABEL PAGE ==================== -->
+    <div class="page" id="page-private-label">
+        <div class="pt-32 pb-16 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Services B2B</p>
+                    <h1 class="font-display text-5xl lg:text-7xl">Private Label</h1>
+                    <p class="text-gcp-stone max-w-2xl mx-auto mt-6 text-lg">
+                        Votre marque. Notre expertise industrielle. Une gamme premium en quelques semaines.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <section class="py-24 px-6 lg:px-16 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                    <div class="reveal-left">
+                        <h2 class="font-display text-4xl mb-6">Pourquoi choisir GCP ?</h2>
+                        <div class="luxury-line"></div>
+                        <div class="space-y-6 mt-8">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-flask text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg mb-1">R&D Propriétaire</h4>
+                                    <p class="text-gcp-stone text-sm">Laboratoire interne avec 200+ formules éprouvées et capacité de développement sur mesure</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-industry text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg mb-1">Production Flexible</h4>
+                                    <p class="text-gcp-stone text-sm">MOQ adaptés, capacité de scale de 1 000 à 100 000 unités par lot</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-certificate text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg mb-1">Conformité Totale</h4>
+                                    <p class="text-gcp-stone text-sm">ISO 22716, BPF, conformité réglementaire UE et UEMOA</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-palette text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display text-lg mb-1">Design Complet</h4>
+                                    <p class="text-gcp-stone text-sm">Packaging, branding, étiquetage : nous gérons l'aspect visuel de A à Z</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reveal-scale">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80" 
+                             alt="Production" class="w-full h-[600px] object-cover img-load" onload="this.classList.add('loaded')">
+                    </div>
+                </div>
+
+                <!-- Services Tabs -->
+                <div class="mb-16 reveal">
+                    <div class="flex flex-wrap border-b border-gcp-border mb-8">
+                        <button class="tab-btn active" onclick="switchTab('formulation', this)">Formulation</button>
+                        <button class="tab-btn" onclick="switchTab('production', this)">Production</button>
+                        <button class="tab-btn" onclick="switchTab('packaging', this)">Packaging</button>
+                        <button class="tab-btn" onclick="switchTab('regulatory', this)">Réglementaire</button>
+                    </div>
+
+                    <div id="tab-formulation" class="tab-content active">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="font-display text-3xl mb-4">Formulation Sur Mesure</h3>
+                                <p class="text-gcp-stone leading-relaxed mb-6">
+                                    Notre équipe R&D développe des formules exclusives adaptées à votre positionnement 
+                                    et à votre cible. Du clean beauty au high-tech, en passant par les traditions 
+                                    africaines modernisées, nous créons des produits avec un vrai différenciateur.
+                                </p>
+                                <ul class="space-y-3 text-gcp-stone">
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Bibliothèque de 200+ formules testées
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Actifs locaux et importés
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Tests d'efficacité clinique
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Clean beauty & formulations vertes
+                                    </li>
+                                </ul>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80" 
+                                 alt="Laboratoire" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+
+                    <div id="tab-production" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="font-display text-3xl mb-4">Production Industrielle</h3>
+                                <p class="text-gcp-stone leading-relaxed mb-6">
+                                    Nos lignes de production automatisées garantissent une qualité constante 
+                                    et une traçabilité parfaite. Du mélange au conditionnement final, 
+                                    chaque étape est contrôlée selon les BPF les plus strictes.
+                                </p>
+                                <ul class="space-y-3 text-gcp-stone">
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Capacité 50 000+ unités/jour
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Lignes dédiées visage / corps / cheveux
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Traçabilité lot par lot
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Contrôle qualité en continu
+                                    </li>
+                                </ul>
+                            </div>
+                            <img src="image/img12.WEBP" 
+                                 alt="Production" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+
+                    <div id="tab-packaging" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="font-display text-3xl mb-4">Packaging Premium</h3>
+                                <p class="text-gcp-stone leading-relaxed mb-6">
+                                    Le packaging est le premier contact avec votre client. Nous proposons 
+                                    un sourcing de flacons luxe (verre, airless, aluminium, éco-refill) 
+                                    et un design graphique qui reflète le positionnement premium de votre marque.
+                                </p>
+                                <ul class="space-y-3 text-gcp-stone">
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Sourcing international de flacons
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Design graphique sur mesure
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Solutions éco-responsables
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Prototypage rapide
+                                    </li>
+                                </ul>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80" 
+                                 alt="Packaging" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+
+                    <div id="tab-regulatory" class="tab-content">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <h3 class="font-display text-3xl mb-4">Conformité Réglementaire</h3>
+                                <p class="text-gcp-stone leading-relaxed mb-6">
+                                    La réglementation cosmétique est complexe et changeante. Notre équipe 
+                                    regulatory vous accompagne dans la conformité UE, UEMOA et internationale 
+                                    pour une mise sur le marché en toute sérénité.
+                                </p>
+                                <ul class="space-y-3 text-gcp-stone">
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Dossiers cosmétiques complets
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Conformité règlementation UE 1223/2009
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Notifications CPNP
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fas fa-check text-gcp-gold text-sm"></i>
+                                        Étiquetage conforme multilingue
+                                    </li>
+                                </ul>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" 
+                                 alt="Regulatory" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center py-16 bg-gcp-cream -mx-6 lg:-mx-16 px-6 lg:px-16 reveal">
+                    <h3 class="font-display text-3xl mb-6">Prêt à lancer votre marque ?</h3>
+                    <p class="text-gcp-stone mb-8 max-w-xl mx-auto">
+                        Obtenez un devis personnalisé sous 24h. Notre équipe commerciale analyse 
+                        votre projet et vous propose la meilleure stratégie de lancement.
+                    </p>
+                    <button onclick="router.navigate('contact')" class="btn-premium">
+                        Demander un Devis B2B
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div class="page" id="page-contact">
+        <div class="pt-32 pb-16 px-6 lg:px-16 bg-gcp-cream">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <p class="text-xs tracking-[4px] uppercase text-gcp-gold mb-4">Contact</p>
+                    <h1 class="font-display text-5xl lg:text-7xl">Parlons de Votre Projet</h1>
+                </div>
+            </div>
+        </div>
+
+        <section class="py-24 px-6 lg:px-16 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <!-- Contact Info -->
+                    <div class="reveal-left">
+                        <h2 class="font-display text-3xl mb-6">Nous Contacter</h2>
+                        <div class="luxury-line"></div>
+                        <p class="text-gcp-stone leading-relaxed mb-12">
+                            Que vous soyez une marque en développement, un distributeur ou un entrepreneur 
+                            visionnaire, nous sommes à votre écoute. Réponse garantie sous 24h ouvrées.
+                        </p>
+
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Adresse</h4>
+                                    <p class="text-gcp-stone text-sm">
+                                        Cocody, Mermoz<br>
+                                        Abidjan, Côte d'Ivoire
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Téléphone</h4>
+                                    <p class="text-gcp-stone text-sm">
+                                        +225 27 21 XX XX XX<br>
+                                        +225 01 23 45 67 89 (WhatsApp)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Email</h4>
+                                    <p class="text-gcp-stone text-sm">
+                                        contact@gcp-cosmetique.com<br>
+                                        b2b@gcp-cosmetique.com
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-gcp-gold rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-gcp-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Horaires</h4>
+                                    <p class="text-gcp-stone text-sm">
+                                        Lun - Ven : 8h00 - 17h30<br>
+                                        Sam : 9h00 - 12h00
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-gcp-border">
+                            <p class="text-sm text-gcp-stone mb-4">Suivez-nous</p>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-10 h-10 border border-gcp-border flex items-center justify-center hover:border-gcp-gold hover:text-gcp-gold transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 border border-gcp-border flex items-center justify-center hover:border-gcp-gold hover:text-gcp-gold transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 border border-gcp-border flex items-center justify-center hover:border-gcp-gold hover:text-gcp-gold transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="reveal">
+                        <div class="bg-gcp-cream p-8 lg:p-12">
+                            <h3 class="font-display text-2xl mb-2">Formulaire de Contact</h3>
+                            <p class="text-gcp-stone text-sm mb-8">Choisissez le type de demande ci-dessous</p>
+
+                            <div class="flex gap-2 mb-8">
+                                <button class="filter-btn active text-xs" onclick="switchContactTab('general', this)">Général</button>
+                                <button class="filter-btn text-xs" onclick="switchContactTab('quote', this)">Devis B2B</button>
+                                <button class="filter-btn text-xs" onclick="switchContactTab('order', this)">Commande</button>
+                            </div>
+
+                            <form id="contactForm" class="form-premium space-y-6" onsubmit="handleContact(event)">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label>Prénom *</label>
+                                        <input type="text" required placeholder="Votre prénom">
+                                    </div>
+                                    <div>
+                                        <label>Nom *</label>
+                                        <input type="text" required placeholder="Votre nom">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label>Email *</label>
+                                    <input type="email" required placeholder="votre@email.com">
+                                </div>
+                                <div>
+                                    <label>Téléphone *</label>
+                                    <input type="tel" required placeholder="+225 XX XX XX XX">
+                                </div>
+                                <div>
+                                    <label>Entreprise</label>
+                                    <input type="text" placeholder="Nom de votre entreprise">
+                                </div>
+                                <div id="quoteFields" class="hidden">
+                                    <div class="mb-4">
+                                        <label>Type de Projet</label>
+                                        <select>
+                                            <option>Private Label - Gamme complète</option>
+                                            <option>Private Label - Produit unique</option>
+                                            <option>Production industrielle</option>
+                                            <option>Formulation sur mesure</option>
+                                            <option>Autre</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label>Volume Estimé</label>
+                                        <select>
+                                            <option>1 000 - 5 000 unités</option>
+                                            <option>5 000 - 20 000 unités</option>
+                                            <option>20 000 - 100 000 unités</option>
+                                            <option>100 000+ unités</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label>Message *</label>
+                                    <textarea rows="5" required placeholder="Décrivez votre projet..."></textarea>
+                                </div>
+                                <button type="submit" class="btn-premium w-full">
+                                    Envoyer la Demande
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="h-96 bg-gcp-stone relative">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3972.1!2d-4.0167!3d5.3167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMTknMDAuMCJOIDTCsDAxJzAwLjAiVw!5e0!3m2!1sfr!2sci!4v1"
+                width="100%" 
+                height="100%" 
+                style="border:0; filter: grayscale(100%) contrast(1.1);" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="absolute bottom-8 left-8 bg-white p-6 shadow-xl max-w-xs">
+                <h4 class="font-display text-lg mb-2">GCP Abidjan</h4>
+                <p class="text-gcp-stone text-sm">Cocody, Mermoz / Adjamé Bracodi<br>Abidjan, Côte d'Ivoire</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer-premium py-16 px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h3 class="font-display text-2xl mb-6">GCP</h3>
+                    <p class="text-white/50 text-sm leading-relaxed mb-6">
+                        Excellence cosmétique industrielle depuis 2015.<br>
+                        Abidjan, Côte d'Ivoire.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-gcp-gold hover:text-gcp-gold transition-colors text-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-gcp-gold hover:text-gcp-gold transition-colors text-sm">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 border border-white/20 flex items-center justify-center hover:border-gcp-gold hover:text-gcp-gold transition-colors text-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs tracking-[2px] uppercase mb-6 text-white/40">Navigation</h4>
+                    <a href="#" onclick="router.navigate('home')" class="footer-link">Accueil</a>
+                    <a href="#" onclick="router.navigate('about')" class="footer-link">À Propos</a>
+                    <a href="#" onclick="router.navigate('shop')" class="footer-link">Boutique</a>
+                    <a href="#" onclick="router.navigate('private-label')" class="footer-link">Private Label</a>
+                    <a href="#" onclick="router.navigate('contact')" class="footer-link">Contact</a>
+                </div>
+
+                <div>
+                    <h4 class="text-xs tracking-[2px] uppercase mb-6 text-white/40">Services</h4>
+                    <a href="#" onclick="router.navigate('private-label')" class="footer-link">Formulation Sur Mesure</a>
+                    <a href="#" onclick="router.navigate('private-label')" class="footer-link">Production Industrielle</a>
+                    <a href="#" onclick="router.navigate('private-label')" class="footer-link">Private Label</a>
+                    <a href="#" onclick="router.navigate('private-label')" class="footer-link">Packaging Premium</a>
+                    <a href="#" onclick="router.navigate('contact')" class="footer-link">Devis & Commandes</a>
+                </div>
+
+                <div>
+                    <h4 class="text-xs tracking-[2px] uppercase mb-6 text-white/40">Contact</h4>
+                    <p class="text-white/50 text-sm mb-2">Cocody, Mermoz</p>
+                    <p class="text-white/50 text-sm mb-2">Abidjan, Côte d'Ivoire</p>
+                    <p class="text-white/50 text-sm mb-2">+225 27 21 23 17 42</p>
+                    <p class="text-white/50 text-sm">contact@gcp-cosmetique.com</p>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/30 text-xs">
+                    © 2026 Générale Cosmétique Production. Tous droits réservés.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-white/30 text-xs hover:text-white/60 transition-colors">Mentions Légales</a>
+                    <a href="#" class="text-white/30 text-xs hover:text-white/60 transition-colors">Politique de Confidentialité</a>
+                    <a href="#" class="text-white/30 text-xs hover:text-white/60 transition-colors">CGV</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2250747457585" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Discuter sur WhatsApp</span>
+    </a>
+
+    <script>
+        // ==================== DATA ====================
+        const products = [
+            {
+                id: 1,
+                name: "Gamme Clean Skin",
+                category: "skincare",
+                price: 25000,
+                image: "image/img6.JPG",
+                description: "Gamme de produits à base de miel, de concombre et de vitamine C",
+                badge: "Best-seller"
+            },
+            {
+                id: 2,
+                name: "Gamme Century's Cosmetic",
+                category: "skincare",
+                price: 18500,
+                image: "image/img7.JPG",
+                description: "Gamme enrichie en beurre de karité et cacao"
+            },
+            {
+                id: 3,
+                name: "Gamme Miss",
+                category: "body",
+                price: 15000,
+                image: "image/img14.JPEG",
+                description: "Gamme multi-usages aux extraits de nigelle et miel"
+            },
+            {
+                id: 4,
+                name: "Gamme New Skin",
+                category: "skincare",
+                price: 12000,
+                image: "image/img15.JPEG",
+                description: "Gamme purifiante à base cacao et mangue"
+            },
+            {
+                id: 5,
+                name: "Gamme World Of Cosmetic",
+                category: "body",
+                price: 9500,
+                image: "image/img16.JPEG",
+                description: "Gamme fortifiante aux extraits de curcuma et carotte"
+            },
+            {
+                id: 6,
+                name: "Coffret Rituel Impérial",
+                category: "sets",
+                price: 75000,
+                image: "image/img13.JPG",
+                description: "Coffret 4 produits : sérum, crème, huile, masque",
+                badge: "Édition Limitée"
+            },
+            {
+                id: 7,
+                name: "Lotion Tonique Équilibre",
+                category: "skincare",
+                price: 8500,
+                image: "https://images.unsplash.com/photo-1617897903246-719242758050?w=600&q=80",
+                description: "Lotion apaisante à l'eau de rose et extrait de thé vert"
+            },
+            {
+                id: 8,
+                name: "Baume Lèvres Nourrissant",
+                category: "body",
+                price: 4500,
+                image: "https://images.unsplash.com/photo-1599305090598-fe179d501227?w=600&q=80",
+                description: "Baume réparateur au beurre de cacao et cire d'abeille"
+            }
+        ];
+
+        // ==================== CART SYSTEM ====================
+        const cart = {
+            items: JSON.parse(localStorage.getItem('gcp_cart') || '[]'),
+
+            save() {
+                localStorage.setItem('gcp_cart', JSON.stringify(this.items));
+                this.updateUI();
+            },
+
+            add(product, qty = 1) {
+                const existing = this.items.find(item => item.id === product.id);
+                if (existing) {
+                    existing.qty += qty;
+                } else {
+                    this.items.push({ ...product, qty });
+                }
+                this.save();
+                showToast(`${product.name} ajouté au panier`);
+            },
+
+            remove(id) {
+                this.items = this.items.filter(item => item.id !== id);
+                this.save();
+            },
+
+            updateQty(id, qty) {
+                const item = this.items.find(item => item.id === id);
+                if (item) {
+                    item.qty = Math.max(1, qty);
+                    this.save();
+                }
+            },
+
+            getTotal() {
+                return this.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            },
+
+            getCount() {
+                return this.items.reduce((sum, item) => sum + item.qty, 0);
+            },
+
+            toggle() {
+                document.getElementById('cartDrawer').classList.toggle('open');
+                document.getElementById('cartOverlay').classList.toggle('open');
+                document.body.style.overflow = document.getElementById('cartDrawer').classList.contains('open') ? 'hidden' : '';
+            },
+
+            updateUI() {
+                const count = this.getCount();
+                document.getElementById('cartCount').textContent = count;
+                document.getElementById('cartCount').style.display = count > 0 ? 'flex' : 'none';
+
+                // Drawer items
+                const itemsContainer = document.getElementById('cartItems');
+                const emptyMsg = document.getElementById('cartEmpty');
+                const footer = document.getElementById('cartFooter');
+
+                if (this.items.length === 0) {
+                    itemsContainer.innerHTML = '';
+                    emptyMsg.style.display = 'block';
+                    footer.classList.add('hidden');
+                } else {
+                    emptyMsg.style.display = 'none';
+                    footer.classList.remove('hidden');
+                    itemsContainer.innerHTML = this.items.map(item => `
+                        <div class="flex gap-4">
+                            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-sm mb-1">${item.name}</h4>
+                                <p class="text-gcp-stone text-xs mb-2">${item.price.toLocaleString()} FCFA</p>
+                                <div class="qty-selector inline-flex">
+                                    <button onclick="cart.updateQty(${item.id}, ${item.qty - 1})">-</button>
+                                    <span>${item.qty}</span>
+                                    <button onclick="cart.updateQty(${item.id}, ${item.qty + 1})">+</button>
+                                </div>
+                            </div>
+                            <button onclick="cart.remove(${item.id})" class="text-gcp-stone hover:text-red-500 transition-colors">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `).join('');
+
+                    const total = this.getTotal();
+                    document.getElementById('cartSubtotal').textContent = total.toLocaleString() + ' FCFA';
+                    document.getElementById('cartTotal').textContent = total.toLocaleString() + ' FCFA';
+                }
+
+                // Update cart page if visible
+                this.updateCartPage();
+            },
+
+            updateCartPage() {
+                const pageItems = document.getElementById('cartPageItems');
+                const pageEmpty = document.getElementById('cartPageEmpty');
+                const pageList = document.getElementById('cartPageList');
+
+                if (!pageItems || !pageEmpty) return;
+
+                if (this.items.length === 0) {
+                    pageItems.classList.add('hidden');
+                    pageEmpty.style.display = 'block';
+                    document.getElementById('checkoutForm')?.classList.add('hidden');
+                } else {
+                    pageItems.classList.remove('hidden');
+                    pageEmpty.style.display = 'none';
+
+                    pageList.innerHTML = this.items.map(item => `
+                        <div class="p-6 flex gap-6">
+                            <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-display text-lg">${item.name}</h4>
+                                    <button onclick="cart.remove(${item.id}); cart.updateCartPage();" class="text-gcp-stone hover:text-red-500">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                                <p class="text-gcp-stone text-sm mb-3">${item.description}</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="qty-selector">
+                                        <button onclick="cart.updateQty(${item.id}, ${item.qty - 1})">-</button>
+                                        <span>${item.qty}</span>
+                                        <button onclick="cart.updateQty(${item.id}, ${item.qty + 1})">+</button>
+                                    </div>
+                                    <p class="font-medium">${(item.price * item.qty).toLocaleString()} FCFA</p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    const total = this.getTotal();
+                    document.getElementById('pageSubtotal').textContent = total.toLocaleString() + ' FCFA';
+                    document.getElementById('pageTotal').textContent = total.toLocaleString() + ' FCFA';
+                }
+            }
+        };
+
+        // ==================== ROUTER ====================
+        const router = {
+            currentPage: 'home',
+
+            navigate(page) {
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(p => {
+                    p.classList.remove('active');
+                });
+
+                // Show target page
+                const target = document.getElementById(`page-${page}`);
+                if (target) {
+                    target.classList.add('active');
+                    this.currentPage = page;
+                    window.scrollTo(0, 0);
+
+                    // Update URL hash
+                    window.location.hash = page === 'home' ? '' : page;
+
+                    // Re-initialize animations for new page
+                    setTimeout(() => this.initPageAnimations(), 100);
+
+                    // Update cart page if navigating to cart
+                    if (page === 'cart') {
+                        cart.updateCartPage();
+                    }
+                }
+            },
+
+            init() {
+                const hash = window.location.hash.replace('#', '');
+                if (hash && document.getElementById(`page-${hash}`)) {
+                    this.navigate(hash);
+                }
+            },
+
+            initPageAnimations() {
+                const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
+                reveals.forEach(el => {
+                    el.classList.remove('active');
+                });
+
+                setTimeout(() => {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('active');
+                            }
+                        });
+                    }, { threshold: 0.1 });
+
+                    reveals.forEach(el => observer.observe(el));
+                }, 50);
+            }
+        };
+
+        // ==================== UI FUNCTIONS ====================
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            answer.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        function switchContactTab(tab, btn) {
+            document.querySelectorAll('#contactForm .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const quoteFields = document.getElementById('quoteFields');
+            if (tab === 'quote') {
+                quoteFields.classList.remove('hidden');
+            } else {
+                quoteFields.classList.add('hidden');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function showCheckout() {
+            document.getElementById('checkoutForm').classList.remove('hidden');
+            document.getElementById('checkoutForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            showToast('Commande confirmée ! Un email de confirmation vous a été envoyé.');
+            cart.items = [];
+            cart.save();
+            setTimeout(() => router.navigate('home'), 2000);
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            showToast('Message envoyé ! Notre équipe vous répond sous 24h.');
+            e.target.reset();
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderShopProducts(category);
+        }
+
+        // ==================== PRODUCT RENDERING ====================
+        function createProductCard(product) {
+            return `
+                <div class="product-card reveal">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" 
+                             class="product-image w-full h-72 object-cover img-load" 
+                             onload="this.classList.add('loaded')">
+                        ${product.badge ? `<span class="absolute top-4 left-4 bg-gcp-gold text-white text-xs px-3 py-1 uppercase tracking-wider">${product.badge}</span>` : ''}
+                        <div class="product-overlay">
+                            <button onclick="cart.add(products.find(p => p.id === ${product.id}))" 
+                                    class="btn-premium w-full text-center text-sm py-3">
+                                Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-gcp-stone uppercase tracking-wider mb-2">${product.category}</p>
+                        <h3 class="font-display text-lg mb-2">${product.name}</h3>
+                        <p class="text-gcp-stone text-sm mb-3">${product.description}</p>
+                        <p class="font-medium">${product.price.toLocaleString()} FCFA</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHomeProducts() {
+            const container = document.getElementById('homeProducts');
+            if (container) {
+                container.innerHTML = products.slice(0, 4).map(createProductCard).join('');
+            }
+        }
+
+        function renderShopProducts(category = 'all') {
+            const container = document.getElementById('shopProducts');
+            if (container) {
+                const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+                container.innerHTML = filtered.map(createProductCard).join('');
+
+                // Re-init animations
+                setTimeout(() => {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('active');
+                            }
+                        });
+                    }, { threshold: 0.1 });
+
+                    container.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                }, 50);
+            }
+        }
+
+        // ==================== NAVBAR SCROLL ====================
+        function handleScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        // ==================== MAGNETIC BUTTONS ====================
+        function initMagneticButtons() {
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+                });
+
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+            });
+        }
+
+        // ==================== GSAP ANIMATIONS ====================
+        function initGSAP() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Parallax effect for images
+            gsap.utils.toArray('.parallax-bg').forEach(section => {
+                gsap.to(section, {
+                    backgroundPosition: `50% ${-50}%`,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            });
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            cart.updateUI();
+            renderHomeProducts();
+            renderShopProducts();
+            router.init();
+            router.initPageAnimations();
+            initMagneticButtons();
+
+            window.addEventListener('scroll', handleScroll);
+            window.addEventListener('hashchange', () => router.init());
+
+            // Init GSAP if available
+            if (typeof gsap !== 'undefined') {
+                initGSAP();
+            }
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
